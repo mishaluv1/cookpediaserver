@@ -18,9 +18,9 @@ exports.addUserController=async(req,res)=>{
             await newUser.save()
             res.status(200).json(newUser)
         }
-    }
-    catch(err){
-        res.status(401).json(err)
+    } catch (err) {
+        console.log("Error in UserController:", err);
+        res.status(500).json(err);
     }
 }
 
@@ -31,18 +31,23 @@ exports.loginController = async (req, res) => {
     try {
         const existingUser = await users.findOne({ email });
         if (existingUser) {
+            console.log("User found, comparing passwords...");
             const isMatch = await bcrpyt.compare(password, existingUser.password);
             if (isMatch) {
+                console.log("Password match, signing token...");
                 const token = jwt.sign({ userId: existingUser._id }, process.env.JWTPASSWORD || 'supersecretkey', { expiresIn: '1d' });
                 res.status(200).json({ user: existingUser, token });
             } else {
+                console.log("Password mismatch");
                 res.status(404).json("Incorrect Password");
             }
         } else {
+            console.log("User not found");
             res.status(404).json("Invalid Email / User not found");
         }
     } catch (err) {
-        res.status(401).json(err);
+        console.log("Login Error:", err);
+        res.status(500).json(err);
     }
 }
 

@@ -7,7 +7,8 @@ exports.getAllRecipesController = async (req, res) => {
         const allRecipes = await recipes.find({ status: 'Approved' });
         res.status(200).json(allRecipes);
     } catch (error) {
-        res.status(401).json({ message: 'Error fetching recipes', error });
+        console.log(error);
+        res.status(500).json({ message: 'Error fetching recipes', error: error.message });
     }
 }
 
@@ -18,7 +19,8 @@ exports.getAllRecipesForAdminController = async (req, res) => {
         const allRecipes = await recipes.find();
         res.status(200).json(allRecipes);
     } catch (error) {
-        res.status(401).json({ message: 'Error fetching recipes for admin', error });
+        console.log(error);
+        res.status(500).json({ message: 'Error fetching recipes for admin', error: error.message });
     }
 }
 
@@ -39,7 +41,8 @@ exports.addRecipeController = async (req, res) => {
             res.status(200).json(newRecipe);
         }
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json(err);
     }
 }
 
@@ -51,7 +54,8 @@ exports.getARecipeController = async (req, res) => {
         const recipe = await recipes.findById(id);
         res.status(200).json(recipe);
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json(err);
     }
 }
 
@@ -64,7 +68,8 @@ exports.updateRecipeStatusController = async (req, res) => {
         const updatedRecipe = await recipes.findByIdAndUpdate(id, { status }, { new: true });
         res.status(200).json(updatedRecipe);
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json(err);
     }
 }
 
@@ -76,7 +81,8 @@ exports.deleteRecipeController = async (req, res) => {
         const deletedRecipe = await recipes.findByIdAndDelete(id);
         res.status(200).json(deletedRecipe);
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json(err);
     }
 }
 
