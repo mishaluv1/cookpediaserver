@@ -1,25 +1,21 @@
 require('dotenv').config()
-const express=require('express')
-const cors=require('cors')
+const express = require('express')
+const cors = require('cors')
 require('./dbConnection/connection')
-const router=require('./routes/router')
+const router = require('./routes/router')
 
-const cookpediaServer=express()
+const cookpediaServer = express()
+
+cookpediaServer.get('/', (req, res) => {
+    res.status(200).send("<h1>Cookpedia Server is running and waiting for client requests!</h1>")
+})
+
 cookpediaServer.use(cors())
 cookpediaServer.use(express.json())
 cookpediaServer.use(router)
-const PORT=process.env.PORT || 3000
 
-cookpediaServer.listen(PORT,()=>{
-    console.log(`cookpediaServer running at port ${PORT} and waiting for client request`);
-        
-    })
+const PORT = process.env.PORT || 3000
 
-
-cookpediaServer.get('/',(req,res)=>{
-    res.status(200).send(`<h1>cookpedia server running and waiting for client request</h1>`)
-
+cookpediaServer.listen(PORT, () => {
+    console.log(`Cookpedia Server started at port: ${PORT}`);
 })
-
-
-

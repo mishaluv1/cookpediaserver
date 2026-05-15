@@ -56,5 +56,5 @@ const recipesSchema=new mongoose.Schema({
     }
 })
 
-const receipes = mongoose.model("receipes", recipesSchema)
-module.exports = receipes
+const recipes = mongoose.model("receipes", recipesSchema)
+module.exports = recipes

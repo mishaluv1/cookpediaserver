@@ -13,9 +13,10 @@ exports.addTestimonyController=async(req,res)=>{
         await newTestimonials.save()
         res.status(200).json(newTestimonials)
 
-    }catch(err){
-        res.status(401).json(err)
-    }    
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Internal Server Error", error: err.message });
+    }
 }
 // get all approved testimonials
 exports.getAllApprovedTestimonialsController = async (req, res) => {
@@ -24,7 +25,8 @@ exports.getAllApprovedTestimonialsController = async (req, res) => {
         const approvedTestimonials = await testimonials.find({ status: "Approved" });
         res.status(200).json(approvedTestimonials);
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json({ message: "Internal Server Error", error: err.message });
     }
 }
 
@@ -35,7 +37,8 @@ exports.getAllTestimonialsController = async (req, res) => {
         const allTestimonials = await testimonials.find();
         res.status(200).json(allTestimonials);
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json({ message: "Internal Server Error", error: err.message });
     }
 }
 
@@ -48,6 +51,7 @@ exports.updateTestimonyStatusController = async (req, res) => {
         const updatedTestimony = await testimonials.findByIdAndUpdate(id, { status }, { new: true });
         res.status(200).json(updatedTestimony);
     } catch (err) {
-        res.status(401).json(err);
+        console.log(err);
+        res.status(500).json({ message: "Internal Server Error", error: err.message });
     }
 }
